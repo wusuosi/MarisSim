@@ -1,0 +1,374 @@
+// Final-colour pass for a bounded water volume. Input, depth and output
+// can have different resolutions, offsets and extents (TSR, split views).
+#ifndef MW_STANDALONE
+#include "/Engine/Public/Platform.ush"
+#endif
+Texture2D WaterInput;
+Texture2D WaterDepth;
+StructuredBuffer<float4> WaterData;
+float4 WaterInputRect;
+float4 WaterOutputRect;
+float4 WaterDepthRect;
+float4 WaterZ;
+float4 WaterLens;
+float4 WaterEye;
+float4 WaterForward;
+float4 WaterRight;
+float4 WaterUp;
+float4 WaterLow;
+float4 WaterHigh;
+float4 WaterTint;
+float WaterLab;
+
+float4 ReadWaterInput(float2 uv)
+{
+    float2 p=WaterInputRect.xy+min(saturate(uv)*WaterInputRect.zw,WaterInputRect.zw-1);
+    return WaterInput.Load(int3(int2(p),0));
+}
+
+// Prefix integral of optical density at a depth between two angular grid planes.
+float Prefix(uint index, int stepId)
+{
+    int j=max(0,stepId-1);
+    float4 s=WaterData[index*(MW_STEPS/4)+j/4];
+    return stepId>0?s[j%4]:0;
+}
+float Column(uint i,float f)
+{
+    int k=min(int(f),MW_STEPS-1);
+    return lerp(Prefix(i,k),Prefix(i,k+1),f-k);
+}
+
+// The live preview supplies final display colour, a depth buffer and the
+// same integrated water density as the other presets. Keep the calibrated
+// angular spread for distant light. For focused surfaces, blend immediate
+// pixel neighbours only. Widely spaced taps make duplicate contours at 4K.
+float3 LabFootprint(float2 uv, float3 centre, float inFocus)
+{
+    float2 texel=1.0 / WaterInputRect.zw;
+    float2 spread=max(texel, 1.0 / (415.0 * WaterLens.xy));
+    float2 px=lerp(spread,texel,inFocus);
+    float2 dx=float2(px.x,0), dy=float2(0,px.y);
+    float3 axial=ReadWaterInput(uv+dx).rgb+ReadWaterInput(uv-dx).rgb
+                +ReadWaterInput(uv+dy).rgb+ReadWaterInput(uv-dy).rgb;
+    float3 diagonal=ReadWaterInput(uv+px).rgb+ReadWaterInput(uv-px).rgb
+                   +ReadWaterInput(uv+dx-dy).rgb+ReadWaterInput(uv-dx+dy).rgb;
+    float3 soft=(4*centre+2*axial+diagonal)/16;
+    return lerp(soft,centre,.88*inFocus);
+}
+
+// Height (metres) and its horizontal derivatives. A reflected pair of
+// long waves gives a slow tank slosh. The shorter travelling components
+// disperse at different rates and interfere instead of panning a texture.
+float3 LabWaveGroup(float2 p, float t, float4 kx, float4 ky, float4 amplitude, float4 phase)
+{
+    // Deep-water limit for these shorter wavelengths, g in m/s^2.
+    float4 omega=sqrt(9.81*sqrt(kx*kx+ky*ky));
+    float4 s,c;
+    sincos(p.x*kx+p.y*ky-t*omega+phase,s,c);
+    float4 slope=amplitude*c;
+    return float3(dot(amplitude,s),dot(kx,slope),dot(ky,slope));
+}
+
+float3 LabWaves(float2 p,float t,float footprint)
+{
+    // The lowest standing modes have zero normal slope at the tank walls.
+    float2 k=3.14159265/max(.001,WaterHigh.xy-WaterLow.xy);
+    float2 s,c;
+    sincos(k*(p-WaterLow.xy),s,c);
+    float2 omega=sqrt(9.81*k*tanh(k*(WaterHigh.z-WaterLow.z)));
+    float2 sway=float2(.010,.006)*cos(omega*t+float2(.8,2.1));
+    float3 waves=float3(dot(sway,c),-sway*k*s);
+
+    // Low-amplitude crossing packets. Nearby directions and wave numbers
+    // create moving stretches of quiet water between groups of ripples.
+    waves+=LabWaveGroup(p,t,float4(4.2,5.1,-2.3,-6.8),float4(1.5,1.1,6.6,-3.2),
+                         float4(.0052,.0036,.0032,.0027),float4(1.2,3.8,5.1,.2));
+    waves+=LabWaveGroup(p,t,float4(9.8,11.6,-5.7,15.3),float4(-4.7,-3.3,13.4,5.1),
+                         float4(.0021,.00145,.0013,.00085),float4(0,2.6,.45,5.3));
+    // Attenuate only the finest structure at grazing angles.
+    float detail=1-smoothstep(.012,.065,footprint);
+    waves+=detail*LabWaveGroup(p,t,float4(17.1,-24.7,11.2,-32.1),float4(14.6,-6.3,26.7,17.4),
+                         float4(.00053,.00034,.00021,.00014),float4(2.4,4.2,1.4,3.5));
+    return waves*clamp(.62+1.72*sqrt(saturate(WaterLow.w)),.62,1.85);
+}
+
+// Read a reflected point only where the camera sees the corresponding
+// patch of the tank. No wrapping or stretching at the viewport edges.
+float2 LabProject(float3 q)
+{
+    float z=dot(q,WaterForward.xyz);
+    return WaterLens.zw+WaterLens.xy*float2(dot(q,WaterRight.xyz),-dot(q,WaterUp.xyz))/max(.001,z);
+}
+
+float LabBorder(float2 uv)
+{
+    float2 margin=min(uv,1-uv);
+    return smoothstep(0,.08,min(margin.x,margin.y));
+}
+
+// Filter in input pixel space. Restrict every tap to this view, including
+// in a split view or when depth and display colour have different sizes.
+float3 LabSurfaceSample(float2 uv)
+{
+    float2 xy=clamp(uv*WaterInputRect.zw-.5,0,WaterInputRect.zw-1);
+    float2 f=frac(xy);
+    int2 a=int2(WaterInputRect.xy+floor(xy));
+    int2 b=min(a+1,int2(WaterInputRect.xy+WaterInputRect.zw)-1);
+    return lerp(lerp(WaterInput.Load(int3(a,0)).rgb,WaterInput.Load(int3(b.x,a.y,0)).rgb,f.x),
+                lerp(WaterInput.Load(int3(a.x,b.y,0)).rgb,WaterInput.Load(int3(b,0)).rgb,f.x),f.y);
+}
+
+float3 LabSurfaceLight(float3 ray,float3 pointM,float3 slopes,float3 base,float tr,float3 scatter)
+{
+    float3 normal=normalize(float3(-slopes.yz,1));
+    float cosine=saturate(dot(ray,normal));
+    // The ray approaches the interface from water. Near the critical
+    // angle transition from a reflected tank to a view through the water.
+    float eta=1.333;
+    float disc=1-eta*eta*(1-cosine*cosine);
+    float transmittedCos=sqrt(max(.0001,disc));
+    float2 ratio=(float2(eta*cosine,cosine)-float2(transmittedCos,eta*transmittedCos))
+                /max(.001,float2(eta*cosine,cosine)+float2(transmittedCos,eta*transmittedCos));
+    float fresnel=lerp(1,.5*dot(ratio,ratio),smoothstep(-.04,.07,disc));
+
+    float3 reflected=reflect(ray,normal);
+    float3 side=lerp(WaterLow.xyz,WaterHigh.xyz,step(0,reflected));
+    float3 distanceM=abs(side-pointM)/max(abs(reflected),1e-5);
+    float travel=min(distanceM.x,distanceM.y);
+    if (reflected.z<0) travel=min(travel,distanceM.z);
+    float2 mirrorUV=LabProject(pointM+reflected*travel-WaterEye.xyz);
+    float echo=dot(LabSurfaceSample(mirrorUV),float3(.26,.60,.14));
+    float hitWeight=LabBorder(mirrorUV)*smoothstep(.015,.13,-reflected.z);
+    // The edge of the mat and the shaded glass are still reflected when
+    // the corresponding wall is just outside the camera's field of view.
+    float toFloor=pointM.z+reflected.z*min(distanceM.x,distanceM.y)-WaterLow.z;
+    float floorBand=1-smoothstep(.018,.115,abs(toFloor-.035));
+    float ambient=.20+.33*smoothstep(-.10,.18,toFloor);
+    float reflectedLight=lerp(ambient,echo,.76*hitWeight);
+    float contrast=clamp((reflectedLight-.42)*2.3,-.85,1);
+    float mirrorPath=exp(-.34*WaterTint.w*travel);
+    float grazing=1-smoothstep(.03,.38,cosine);
+    // At shallow angles a tiny change in slope can sweep the reflected
+    // rim across several pixels. The wider frame above it stays dark.
+    float rim=1-smoothstep(.014,.058,abs(toFloor-.32));
+    float wallVisible=smoothstep(-.08,.055,toFloor);
+    float edgeLight=clamp(1.32+.42*reflected.y,.8,1.7);
+    float highlight=(floorBand*39+rim*10*wallVisible)*edgeLight;
+    float slopeLight=clamp(13*dot(ray.xy,slopes.yz),-1,1);
+    float load=exp(-.20*WaterTint.w*length(pointM-WaterEye.xyz));
+    float light=4+mirrorPath*(30*contrast+highlight)+3*grazing+5.6*slopeLight;
+    float3 mirror=scatter*.90+float3(.77,1,.85)*(load*light/255);
+    // Air-side radiance is already in the source. Bend only its projected
+    // direction, keeping nearby opaque geometry on its own unwarped ray.
+    float3 through=base;
+    if(disc>-.04)
+    {
+        float3 transmitted=eta*ray+(transmittedCos-eta*cosine)*normal;
+        // Project toward the overhead fixtures. At grazing angles only
+        // part of the refracted direction is visible in the current view.
+        float2 airUV=LabProject(pointM+1.55*transmitted-WaterEye.xyz);
+        float3 room=LabSurfaceSample(airUV);
+        float l=dot(room,float3(.26,.60,.14));
+        float3 diffuse=scatter+float3(.86,1,.88)*(tr*l*(.19+.49*l));
+        through=lerp(base,diffuse,LabBorder(airUV));
+    }
+    // Smooth, narrow reflection just inside the transmission window.
+    float lip=(1-smoothstep(.008,.14,abs(disc)))*saturate(1+reflected.y*.7);
+    return lerp(through,mirror,fresnel)+float3(.77,1,.86)*(lip*load*.075);
+}
+
+// Smooth world-anchored variation in side lighting. Use the three surface
+// axes in a skewed 2D projection so a horizontal or vertical wall has detail.
+float LabVariation(float3 p)
+{
+    float2 st=float2(p.x+.63*p.y,p.z-.71*p.y);
+    float2 cell=floor(st), f=frac(st);
+    f=f*f*(3-2*f);
+    float4 h=frac((dot(cell,float2(1,157))+float4(0,1,157,158))*.1031);
+    h*=h+33.33;
+    h=frac(h*(h+h));
+    float2 row=lerp(h.xz,h.yw,f.x);
+    return lerp(row.x,row.y,f.y)-.5;
+}
+
+float3 LabExposure(float2 uv, float3 src, float3 ray, float3 p, float3 hi,
+                   float forwardCos, float hit, float path, float optical, float tr, float time)
+{
+    // Use the first opaque hit instead of inferring foreground from bright
+    // pixels. Surfaces beyond the glass share the same submerged path.
+    float wall=min(hi.x,hi.y);
+    float exitM=min(wall,hi.z);
+    float foreground=smoothstep(.045,.20,exitM-length(p-WaterEye.xyz));
+    float vertical=smoothstep(0,.33,wall-hi.z)*(1-foreground);
+    float floorMask=vertical*step(ray.z,0);
+    float surface=vertical*step(0,ray.z);
+    float glass=1-foreground-vertical;
+    // A submerged solid in clear sight can resolve fine texture, whereas
+    // a long or turbid path progressively loses it to forward scatter.
+    float inFocus=foreground*(1-smoothstep(1.05,2.25,optical));
+    float3 u=LabFootprint(uv,src,inFocus);
+    float l=dot(u,float3(.26,.60,.14));
+
+    // The two sides of the glass tank have very different incident light.
+    float windowSide=smoothstep(.34,.985,ray.y);
+    float litSide=smoothstep(.35,.995,-ray.y);
+    float fill=saturate(1-.25*p.x*p.x);
+    float shade=windowSide*glass*smoothstep(0,1.6,2.5-abs(p.x))*(.56+.44*smoothstep(.11,.40,u.g));
+    float grazing=smoothstep(.52,1,abs(ray.y));
+    float strip=smoothstep(.035,.145,u.b-u.r)*smoothstep(.29,.54,u.g);
+    float side=(1.08+.78*grazing+2.90*litSide*smoothstep(.64,1,abs(ray.y))*fill)*(1-.78*shade);
+    side*=(1+.33*strip+.20*floorMask)*(1-.70*surface);
+    float ambient=(.93-.31*floorMask-.20*shade+.08*litSide+.08*ray.z)
+                  *clamp(1+.17*(optical-WaterTint.w*path),.65,1.35);
+    float3 scatter=WaterTint.rgb*((1-tr)*ambient)+float3(5,6,4)*(tr/255);
+
+    // Exposure and highlight shoulder in display space, with a residual
+    // chroma term to keep nearby details warm and the distant glass muted.
+    // The editor can raise the black point of the dim tank and wash out
+    // the frame behind the glass. Restore its toe before applying extinction.
+    float panel=max(0,(l-.16)/.84)*(.50+.50*smoothstep(.49,.71,l));
+    float level=lerp(panel,l,foreground);
+    float diffuse=level*(.49+.51*level)*(.75+.45*smoothstep(.92,1,level));
+    float gain=diffuse*tr*lerp(side,1.05+.19*litSide*litSide,foreground)*(1+.075*litSide-.06*windowSide);
+    gain/=1+.88*gain*(1-foreground);
+    float eddy=sin(5*p.x+3*p.y+4*p.z+.53*time);
+    float swirl=sin(14*p.y-8*p.x+7*p.z+1.5*eddy-.65*time);
+    float3 drift=p-float3(.009,.016,0)*time;
+    float fine=LabVariation(drift*6.5);
+    float ripple=.18*eddy+.13*swirl+.78*LabVariation(drift*2.7)+.38*fine;
+    gain*=1+WaterLow.w*ripple;
+    float3 direct=float3(137,147,119)*(gain/255)+(u-l)*(.28*tr);
+    direct*=1+glass*strip*float3(-.26,-.12,-.06);
+    // Along the shaded side the floor edge is still lit from above.
+    direct+=float3(.70,1,.86)*(.12*strip*tr*windowSide*(1-foreground));
+
+    float bounce=3*ripple*(1-foreground)+floorMask*(1+litSide)+2*surface;
+    bounce+=floorMask*(clamp((l-.16)*42,-4,3)+1.6*fine);
+    float2 offset=float2(0,.009*WaterLens.y*(1-abs(ray.z)));
+    bounce+=glass*(.055*clamp(255*(ReadWaterInput(uv+offset).g-u.g),-96,96)+1.7*ripple);
+    // Local contrast on the panel. At grazing angles the rim fades
+    // smoothly into the water rather than turning into a luminous line.
+    bounce+=glass*windowSide*tr*clamp((l-.46)*34,-12,9);
+    float3 radiance=scatter+direct+float3(1,1,.8)*(bounce/255);
+    // The physical pool bounds and opaque depth still gate the water
+    // path. Intersect the small visual displacement only at the interface.
+    [branch] if (ray.z>.01 && WaterEye.z<WaterHigh.z && foreground<1 && wall>hi.z-.16)
+    {
+        float pixels=max(1,WaterLens.y*WaterInputRect.w);
+        float3 flatPoint=WaterEye.xyz+ray*hi.z;
+        float3 waves=LabWaves(flatPoint.xy,time,hi.z/(ray.z*pixels));
+        float crossing=hi.z+waves.x/max(.12,ray.z);
+        float mask=smoothstep(-.025,.09,wall-crossing)*(1-foreground);
+        // The plane is translucent and absent from opaque scene depth.
+        // Occlude its perturbed position against the actual first hit.
+        mask*=smoothstep(0,.012,hit-crossing);
+        float3 interfaceM=WaterEye.xyz+max(0,crossing)*ray;
+        float3 light=LabSurfaceLight(ray,interfaceM,waves,radiance,tr,scatter);
+        radiance=lerp(radiance,light,mask);
+    }
+    float aperture=max(.35,1-.48*(rcp(max(.001,forwardCos))-1));
+    float2 pixel=floor(uv*WaterOutputRect.zw);
+    float3 h=frac(float3(pixel,floor(time*30))*.1031);
+    h+=dot(h,h.yzx+33.33);
+    float noise=frac((h.x+h.y)*h.z)-.5;
+    return radiance*aperture+noise*(2.7/255);
+}
+
+float4 WaterPS(float4 sv : SV_POSITION) : SV_Target0
+{
+    float2 uv=(sv.xy-WaterOutputRect.xy)/WaterOutputRect.zw;
+    float4 src=ReadWaterInput(uv);
+    int2 dp=int2(WaterDepthRect.xy+min(uv*WaterDepthRect.zw,WaterDepthRect.zw-1));
+    float device=WaterDepth.Load(int3(dp,0)).r;
+    float z=.01*(device*WaterZ.x+WaterZ.y+rcp(max(1e-10,device*WaterZ.z-WaterZ.w)));
+    float2 slope=(uv-WaterLens.zw)/WaterLens.xy*float2(1,-1);
+    float3 view=normalize(float3(1,slope));
+    float3 ray=view.x*WaterForward.xyz+view.y*WaterRight.xyz+view.z*WaterUp.xyz;
+    float3 inv=(step(0,ray)*2-1)/max(1e-7,abs(ray));
+    float3 a=(WaterLow.xyz-WaterEye.xyz)*inv;
+    float3 b=(WaterHigh.xyz-WaterEye.xyz)*inv;
+    float3 lo=min(a,b),hi=max(a,b);
+    float first=max(0,max(lo.x,max(lo.y,lo.z)));
+    float last=min(WaterEye.w,min(hi.x,min(hi.y,hi.z)));
+    float hit=z/view.x;
+    float endM=min(hit,last);
+    float path=endM-first;
+    if (path<=0.0001) return src;
+
+    float2 grid=uv*float2(MW_X,MW_Y);
+    uint2 cell=min(uint2(grid),uint2(MW_X-1,MW_Y-1));
+    float2 blend=grid-cell;
+    uint id=cell.x+cell.y*(MW_X+1);
+    float f=MW_STEPS*saturate(path/(last-first));
+    float top=lerp(Column(id,f),Column(id+1,f),blend.x);
+    float bottom=lerp(Column(id+MW_X+1,f),Column(id+MW_X+2,f),blend.x);
+    float optical=WaterTint.w*lerp(top,bottom,blend.y)*(last-first)/MW_STEPS;
+    float tr=exp(-optical);
+    float3 p=WaterEye.xyz+ray*endM;
+    float time=WaterForward.w;
+    float wave=sin(7*p.x+4*p.y+time)+sin(8*p.y-3*p.x-time*.85+sin(p.x*6));
+    float focus=1+WaterLow.w*tr*(rcp(1+35*wave*wave)-.13)*step(hit,last+.02);
+    float3 trans=exp(-optical*float3(1+.78*saturate(path-.45),1,1.04));
+    float shade=1+.14*ray.z-.15*ray.y;
+    float3 water=WaterTint.rgb*shade;
+    float3 color=src.rgb*trans*focus+water*(1-trans);
+
+    bool lab=WaterLab>.5;
+    [branch] if (lab)
+        color=LabExposure(uv,src.rgb,ray,p,hi,view.x,hit,path,optical,tr,time);
+
+    uint offset=(MW_X+1)*(MW_Y+1)*(MW_STEPS/4);
+    uint3 meta=uint3(WaterData[offset+cell.x+MW_X*cell.y].xyz);
+    float silt=0,gas=0;
+    [loop] for (uint j=0;j<meta.y;++j)
+    {
+        float4 sphere=WaterData[meta.x+2*j];
+        float2 attr=WaterData[meta.x+2*j+1].xy;
+        float t=dot(view,sphere.xyz);
+        float3 delta=sphere.xyz-view*t;
+        float r2=sphere.w*sphere.w;
+        float h2=r2-dot(delta,delta);
+        if (h2<=0) continue;
+        float h=sqrt(h2);
+        float l=max(first-t,-h),r=min(endM-t,h);
+        if (l>=r) continue;
+        float thickness=(r-l)*(h2-(l*l+l*r+r*r)/3)/r2;
+        float3 sampleM=WaterEye.xyz+ray*t;
+        float roll=sin(sampleM.y*26+time+sin(sampleM.z*18-time));
+        float amount=thickness*attr.x*exp(-WaterTint.w*max(0,t-first)*.38);
+        silt+=amount*(1-attr.y)*(1+.52*roll);
+        gas+=amount*attr.y;
+    }
+    color=lerp(color,float3(.49,.39,.215),1-exp(-4*silt));
+    color=lerp(color,float3(.84,.95,.93),1-exp(-2.1*gas));
+    float2 size=float2(WaterRight.w,WaterUp.w);
+    [loop] for (uint n=0;n<meta.z;++n)
+    {
+        float4 pt=WaterData[meta.x+2*meta.y+n];
+        float dist=pt.z/view.x;
+        if (dist<first || dist>endM) continue;
+        float2 q=(uv-pt.xy)*size/abs(pt.w);
+        q.y*=1+.19*saturate(pt.w/5);
+        float d2=dot(q,q);
+        if (d2>=1) continue;
+        float weight=exp(-optical*saturate((dist-first)/path));
+        if (pt.w>0)
+        {
+            float rim=saturate(1-abs(d2-.73)*4.6);
+            float2 spec=q+float2(.29,.47);
+            float glint=saturate(1-10*dot(spec,spec));
+            float shine=saturate(.035+.82*rim+glint+saturate(1-pt.w*.45)*.72);
+            float3 refracted=ReadWaterInput(uv-(uv-pt.xy)*.43).rgb;
+            color=lerp(color,lerp(lerp(color,refracted,.32*tr),float3(.94,1,1),shine),weight);
+        }
+        else
+        {
+            float opacity=weight*.44*saturate(1.4*(1-d2))/(1+.08*abs(pt.w));
+            color=lerp(color,float3(.79,.81,.72),opacity);
+        }
+    }
+    // The lab exposure includes its own lens falloff.
+    if (!lab) color*=1-.10*WaterHigh.w*dot(slope,slope)*saturate(path*3);
+    return float4(max(0,color),src.a);
+}

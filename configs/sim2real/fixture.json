@@ -1,0 +1,141 @@
+{
+  "candidate": {
+    "mode": "CUSTOM",
+    "backend": "ELEMENT_HQ",
+    "range_min_m": 0.0,
+    "range_max_m": 1.02,
+    "azimuth_fov_deg": 58.6,
+    "elevation_fov_deg": 36.0,
+    "num_elements": 160,
+    "range_bins": 352,
+    "azimuth_bins": 256,
+    "rays_per_beam": 512,
+    "center_freq_hz": 2100000,
+    "beam_width_deg": 0.4,
+    "advanced_physics": {
+      "kaiser_beta": 2.1,
+      "wideband_sigma_m": 0.0045,
+      "elem_gain_mismatch_std": 0.015,
+      "elem_phase_mismatch_rad": 0.035,
+      "phase_aberration_rad": 0.18,
+      "anisotropic_scatter_strength": 0.35,
+      "anisotropic_corr_scale_m": 0.00045,
+      "specular_glint_softcap": 1.0,
+      "range_sidelobe_level": 0.06,
+      "pulse_length_m": 0.00225,
+      "fractional_bandwidth": 0.3,
+      "num_subbands": 5,
+      "elem_crosstalk_coeff": 0.0,
+      "range_ring_decay_m": 0.0,
+      "range_ring_strength": 0.0,
+      "elevation_sidelobe_strength": 1.0,
+      "ringdown_strength": 0.0,
+      "boresight_seam_gain": 0.0,
+      "boresight_seam_width_deg": 0.55,
+      "gain_assist_window_m": 0.05,
+      "gain_assist_strength": 0.0,
+      "ambient_noise_pressure": 0.0001,
+      "noise_fir_tap": 0.0
+    },
+    "gain_db": -0.3
+  },
+  "defaults": {
+    "max_bounces": 3,
+    "pulse_length_m": 0.015,
+    "sidelobe_level_db": -30,
+    "random_seed": 42,
+    "tvg_spread_factor": 1.05,
+    "tvg_absorption_comp": 0.25,
+    "dynamic_range_db": 55,
+    "gamma": 1,
+    "adc_saturation_level": 0.35,
+    "self_noise_level": 0.35
+  },
+  "effective_tvg_spread_factor": 0.45,
+  "medium": {
+    "temperature_c": 15,
+    "salinity_psu": 35,
+    "turbidity_backscatter": 0.0025,
+    "sea_state": 2
+  },
+  "bottom": {
+    "semantic_id": 166,
+    "center_m": [
+      0,
+      0,
+      -1.38
+    ],
+    "size_m": [
+      6.04,
+      3.04,
+      0.06
+    ]
+  },
+  "offline_material_by_semantic": {
+    "110": 10,
+    "160": 1,
+    "161": 0,
+    "162": 0,
+    "163": 0,
+    "164": 6,
+    "166": 0,
+    "200": 2
+  },
+  "materials": [
+    {
+      "material_id": 0,
+      "acoustic_impedance": 9000000.0,
+      "specular_weight": 0.4,
+      "diffuse_weight": 0.6,
+      "roughness_rms_m": 0.015,
+      "corr_length_m": 0.05,
+      "longitudinal_speed_mps": 4000
+    },
+    {
+      "material_id": 1,
+      "acoustic_impedance": 45000000.0,
+      "specular_weight": 0.85,
+      "diffuse_weight": 0.15,
+      "roughness_rms_m": 0.002,
+      "corr_length_m": 0.02,
+      "longitudinal_speed_mps": 5900
+    },
+    {
+      "material_id": 2,
+      "acoustic_impedance": 400,
+      "specular_weight": 0.95,
+      "diffuse_weight": 0.05,
+      "roughness_rms_m": 0.004,
+      "corr_length_m": 0.08,
+      "longitudinal_speed_mps": 343
+    },
+    {
+      "material_id": 10,
+      "acoustic_impedance": 13000000.0,
+      "specular_weight": 0.85,
+      "diffuse_weight": 0.15,
+      "roughness_rms_m": 0.0005,
+      "corr_length_m": 0.02,
+      "longitudinal_speed_mps": 5500
+    },
+    {
+      "material_id": 6,
+      "acoustic_impedance": 1700000.0,
+      "specular_weight": 0.05,
+      "diffuse_weight": 0.15,
+      "roughness_rms_m": 0.005,
+      "corr_length_m": 0.05,
+      "transmission_loss": 0.8,
+      "longitudinal_speed_mps": 1550
+    }
+  ],
+  "painted_override": {
+    "semantic_id": 160,
+    "acoustic_impedance": 2500000.0,
+    "longitudinal_speed_mps": 2300,
+    "roughness_rms_m": 0.001,
+    "corr_length_m": 0.02,
+    "shell_m": 0.001,
+    "backing": "air"
+  }
+}

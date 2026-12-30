@@ -1,0 +1,29 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "0.1.0",
+  "FriendlyName": "MarisSimCore",
+  "Description": "Modular underwater robotics simulation kernel, vehicles, and sensors powered by Rust maris_runtime.",
+  "Category": "Simulation",
+  "CanContainContent": false,
+  "IsBetaVersion": false,
+  "IsExperimentalVersion": false,
+  "Installed": false,
+  "Modules": [
+    {
+      "Name": "MarisSimCore",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ],
+  "Plugins": [
+    {
+      "Name": "MarisWater",
+      "Enabled": true
+    },
+    {
+      "Name": "UEAcousticBridge",
+      "Enabled": true
+    }
+  ]
+}

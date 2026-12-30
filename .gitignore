@@ -1,0 +1,60 @@
+# Rust & C++/CUDA build outputs
+runtime/target/
+acoustic_core/build/
+build/
+*.so
+*.ptx
+*.o
+*.a
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Unreal Engine 5.x generated & cache directories
+unreal/Binaries/
+unreal/Intermediate/
+unreal/Saved/
+unreal/DerivedDataCache/
+unreal/Plugins/*/Binaries/
+unreal/Plugins/*/Intermediate/
+unreal/Plugins/*/Saved/
+
+
+# Unreal per-user & editor auto-generated configs
+unreal/Config/DefaultEditor.ini
+unreal/Config/DefaultEditorPerProjectUserSettings.ini
+unreal/Config/Layouts/
+unreal/Content/Collections/
+unreal/Content/Developers/
+
+# Heavy binary environment assets & staging (kept local in main repo for lightweight worktrees)
+/environments/
+unreal/Content/ManifoldComparison/
+unreal/Plugins/MarisAssets_*/Content/Meshes/
+unreal/Plugins/MarisAssets_*/Content/Textures/
+unreal/Plugins/MarisEnv_*/Content/Meshes/
+unreal/Plugins/MarisEnv_*/Content/Textures/*
+!unreal/Plugins/MarisEnv_*/Content/Textures/Caustics/
+
+# Paper drafts, LaTeX tables, and local experiment figures (kept local, not tracked)
+/docs/*
+# Publish only the root README. Keep project notes and review prompts local.
+*.[mM][dD]
+*.[mM][dD][xX]
+*.[mM][aA][rR][kK][dD][oO][wW][nN]
+!/README.md
+
+# Runtime benchmark & test outputs
+outputs/
+*.log
+.DS_Store
+
+真实数据/
+/unreal/Plugins/UEAcousticBridge.zip
+
+# Workspace-only instructions
+/AGENTS.md
+/.agents/

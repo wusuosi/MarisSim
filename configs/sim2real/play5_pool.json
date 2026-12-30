@@ -1,0 +1,8 @@
+{
+  "floor_fit": [
+    0.2112112454689932,
+    -0.006123847725388358,
+    -0.6207480804902068
+  ],
+  "source": "Estimated by cross-registration of the glass tank and the play2 bottom plane in the optical reconstruction. Not a depth measurement."
+}

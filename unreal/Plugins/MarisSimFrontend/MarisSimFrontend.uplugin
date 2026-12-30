@@ -1,0 +1,33 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "1.0.0",
+  "FriendlyName": "MarisSimFrontend",
+  "Description": "Style A cinematic game frontend, level registry, mission HUD, and interactive underwater rover mode for MarisSim.",
+  "Category": "UI",
+  "CreatedBy": "MarisSim",
+  "CanContainContent": true,
+  "IsBetaVersion": false,
+  "IsExperimentalVersion": false,
+  "Installed": false,
+  "Modules": [
+    {
+      "Name": "MarisSimFrontend",
+      "Type": "Runtime",
+      "LoadingPhase": "Default",
+      "PlatformAllowList": [
+        "Linux"
+      ]
+    }
+  ],
+  "Plugins": [
+    {
+      "Name": "UEAcousticBridge",
+      "Enabled": true
+    },
+    {
+      "Name": "MarisSimCore",
+      "Enabled": true
+    }
+  ]
+}

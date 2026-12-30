@@ -1,0 +1,43 @@
+# Uncalibrated development priors for a normalized image-domain response only.
+# Source: four user-requested contrast ranges and qualitative LF/HF comparisons.
+# Visibility is 5% green direct linear contrast in homogeneous water. Tint is linear RGB.
+presets:
+  - {visibility_m: 12.0, tint: [0.035, 0.26, 0.34], sediment: 0.0, snow: 0.07}
+  - {visibility_m: 6.5,  tint: [0.045, 0.24, 0.20], sediment: 0.15, snow: 0.29}
+  - {visibility_m: 3.0,  tint: [0.14, 0.20, 0.095], sediment: 0.50, snow: 0.59}
+  - {visibility_m: 1.25, tint: [0.21, 0.14, 0.054], sediment: 1.0, snow: 0.88}
+defaults:
+  enabled: true
+  seed: 17
+  # Spatial variation in background optics only. Zero restores uniform water.
+  patchiness: 0.85  # 0..1
+  patch_m: 1.6      # 0.5..6 m, coarse spatial scale
+  size: 1.0
+  # At emission, for both optical tracers and the native medium snapshot.
+  # Scale visible radii and bin widths only, preserving total gas volume.
+  gas_size: 1.0                # dimensionless [0.1, 5]
+  # Gas-volume share, not count. Sum of the two micron bins in environment.yaml.
+  microbubble_share: 0.02      # dimensionless [0, 1]
+  # First-order volume loss in addition to geometric dilution. Both inherit
+  # the old 0.58 /s stress prior. No measured lifetime is assumed.
+  microbubble_decay_per_s: 0.58  # [0, 10] /s
+  bubble_decay_per_s: 0.58       # [0, 10] /s for the visible group
+  settling_mps: 0.025
+  surface_z_m: 0.0
+  flow_mps: [0, 0, 0]
+  wake: 0.0
+  bed: 0.0
+  caustics: 0.55
+  sources: []
+# Source: visual stress-test priors, not measured Oculus constants. Coefficients
+# act on dimensionless cloud strength or normalized sediment load.
+receiver:
+  # name               LF    HF    min   max   units / meaning
+  noise:            [0.12, 0.23, 0.0, 1.0]   # normalized speckle amplitude
+  extinction:       [0.09, 0.19, 0.0, 2.0]   # 1/m global return extinction
+  silt:             [0.19, 0.27, 0.0, 1.0]   # normalized local mud echo
+  bubbles:          [1.9,  2.4,  0.0, 10.0]  # normalized local bubble echo
+  silt_loss:        [0.44, 0.75, 0.0, 10.0]  # 1/m local return extinction
+  bubble_loss:      [9.0,  16.0, 0.0, 100.0] # 1/m local return extinction
+  tail:             [0.48, 0.66, 0.0, 2.0]   # normalized radial scattering tail
+  decay_m:          [0.17, 0.22, 0.01, 5.0]  # m, e-folding length

@@ -1,0 +1,69 @@
+{
+  "schema": "marissim.sonar.freeze.v1",
+  "version": "v15",
+  "status": "FROZEN_USER_DESIGNATED",
+  "date": "2026-12-23",
+  "scope": "Tu-160 laboratory sonar, Play 2 and Play 5, 2.1 MHz",
+  "profile": "configs/sim2real/play2_16x_granular.yaml",
+  "profile_sha256": "e754c84aa649eab96a6af3dccf1bb2708f508549dba6cf26feb3efe8eaa2a9f0",
+  "source_commit": "554513823237fac231f3bb5c8cff217c04b318a5",
+  "core_commit": "cd8715264c14af6b8f35d4160062ac4cd6da77aa",
+  "tag": "v15",
+  "core_tag": "marissim/v15",
+  "release_run": "v15-16x-granular-20261223",
+  "inventory_sha256": "67a6d92e93bb883e6e9afb5e9b414a91d7fe21298dc5e10c10ab03893f5a0236",
+  "previous": {
+    "tag": "v13.5",
+    "commit": "ace06f1cf2fbe0443ccc153032c5fa420e824ef6",
+    "core_tag": "marissim/v13.5",
+    "core_commit": "74b270a717e84f2cb85a6594e647a68a7cd77958"
+  },
+  "calibration": "Play 2 fit only",
+  "evaluation": "Reused Play 2 test and Play 5 transfer. No refitting.",
+  "technical_assessment": "NOT_ALL_PASSED",
+  "evidence": "evidence.json",
+  "splits": {
+    "fit": {
+      "frames": 541,
+      "reset_ids": [
+        0,
+        140,
+        280,
+        420,
+        560,
+        700
+      ],
+      "input_lock": "e1282e564cb8d689a7026e4e5f40c35661e019a2ee57fb2bb49adf6d29c133fb",
+      "display_sha256": "c85e8c5e8eee1684adb744e3bffeb58004d74255e1fbdca2ac59641c2b36db36",
+      "channels_sha256": "626a60333a457c111af770cf336ce7bcfd12ba28efa4de8edf3cb194da7a44db",
+      "extra_sha256": "d45929f2718545761684a42151d9bf1eb36375adff24aa3b32c224b3cdead292",
+      "native_fixture_sha256": "e069c9efcae28366c7a48b75c630627bb0e12649382007dd57d22d9d861bff25"
+    },
+    "test": {
+      "frames": 175,
+      "reset_ids": [
+        105,
+        245,
+        385,
+        525,
+        665
+      ],
+      "input_lock": "aabcd799705fa127c0a89be6ae00e29202c23384bb938c8a02f8613929edfe02",
+      "display_sha256": "3c47a12e4d924dfd4b53910ec42e6994d7327b7ddd3a9b5a1536d58d337e55c5",
+      "channels_sha256": "945a65aeb3f7ec267027bfe4ed3b094fcb52f422302428677dca58eb8b896d4d",
+      "extra_sha256": "16455b88e6c9388f8e4e97534015ecf17d16db77ce26f9317fdebc653204a070",
+      "native_fixture_sha256": "89e951e0cebc494c4f67af4cdb4f769a25af316631c2d83f4c76183f286f618a"
+    },
+    "transfer": {
+      "frames": 2098,
+      "reset_ids": [
+        4
+      ],
+      "input_lock": "c07aeebd7ccf627b7dec9b8aff1bf91ea6650c79b288d9e61ba6b26172c5e763",
+      "display_sha256": "71a9d4bacc3663f2e1179fbfd2ee9999cedca36b08c7aee1c2ca74a8821cbda6",
+      "channels_sha256": "221ba5769648b4004d31e453e04a2b4569994367b7961a236395ac24edbc4837",
+      "extra_sha256": "156c5c3b5d268980f8c5dbebd507becaf8a48611a0feec06bf0596c46375d109",
+      "native_fixture_sha256": "c7b413a509622444a118ca182f8764cfae236bd05ed9ab9ec3eddf79a538c10e"
+    }
+  }
+}

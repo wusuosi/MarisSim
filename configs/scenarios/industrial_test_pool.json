@@ -1,0 +1,14 @@
+{
+  "name": "industrial_test_pool",
+  "ue_map": "/MarisEnv_IndustrialTestPool/Maps/L_IndustrialTestPool",
+  "water_clarity": "PoolClear",
+  "default_spawn": {
+    "agent_id": "rov0",
+    "vehicle_config": "vehicles/bluerov2_heavy_8t.json",
+    "pose": [-9.0, 0.0, -4.9, 0.0, 0.0, 0.0],
+    "stereo_baseline_m": 0.12,
+    "cam_width": 512,
+    "cam_height": 512,
+    "cam_fov_deg": 90.0
+  }
+}

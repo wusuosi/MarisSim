@@ -1,0 +1,101 @@
+# Play 2 fit only. Fixed HF aperture, 160 channels. Residual phase is
+# aperture RMS at the centre frequency after piston and tilt removal.
+# Paint RMS (um), correlation length (mm), paint beta, electronics RMS
+# (milli), platform RMS ratio, ceiling dB, AGC cap dB, headroom dB,
+# attack and release (s), baseband tap and detector dropout probability.
+element_pitch_m: 0.00035714285714285714
+kaiser_beta: 1.625
+phase_aberration_rad: 0.154
+gamma: 7
+concrete: {model: elastic_halfspace, impedance: 9000000, cp_mps: 4000, cs_mps: 2020, rms_m: 0.000255, corr_m: 0.0043, beta: 0.125}
+knots_m: [0, 0.00435, 0.00725, 0.013, 0.016, 0.022, 0.027, 0.05, 0.12, 0.19, 0.304, 0.42, 0.54, 0.75, 0.87, 1.02]
+# Historical paint and receiver vectors are retained for controlled comparisons.
+# All share the acquisition settings below when run against this plan.
+selected: front_end
+profiles:
+  projected: [600.0, 16.0, 0.1, 1.88, 0.95, -46, 0.55, 5.4, 0.022, 0.12, 0.36, 0.016]
+  # Fit after projected solid-angle integration. Fixed receiver and nominal pitch.
+  integrated: [330, 12, 0.058, 1.88, 0.95, -46, 0.55, 5.4, 0.022, 0.12, 0.36, 0.016]
+  micro: [330, 12, 0.045, 1.88, 0.95, -46, 0.55, 5.4, 0.022, 0.12, 0.36, 0.016]
+  micro_low: [330, 12, 0.04, 1.88, 0.95, -46, 0.55, 5.4, 0.022, 0.12, 0.36, 0.016]
+  grain: [335, 12, 0.048, 1.88, 0.95, -46, 0.55, 5.4, 0.022, 0.12, 0.40, 0.016]
+  facets: [335, 12, 0.051, 1.88, 0.95, -46, 0.55, 5.4, 0.022, 0.12, 0.40, 0.016]
+  short: [320, 11, 0.049, 1.88, 0.95, -46, 0.55, 5.4, 0.022, 0.12, 0.40, 0.016]
+  narrow: [345, 12, 0.052, 1.88, 0.95, -46, 0.55, 5.4, 0.022, 0.12, 0.40, 0.016]
+  weave: [330, 12, 0.050, 1.88, 0.95, -46, 0.55, 5.4, 0.022, 0.12, 0.36, 0.016]
+  curl: [330, 13, 0.048, 1.88, 0.95, -46, 0.55, 5.4, 0.022, 0.12, 0.42, 0.016]
+  front_end: [300.0, 14.0, 0.093, 1.407, 0.92, -46, 0, 5.63, 0.022, 0.12, 0.11, 0]
+
+# The tank uses a sampled complex gate every 2.898 mm. The effective
+# baseband fits within the gate rate. The nominal array pitch stays fixed.
+# Incident budget ceiling of the paint layer scales as cosine to this power.
+paint_lambert_power: 1.2
+fractional_bandwidth: 0.117
+pulse_length_m: 0.0041
+lna_knee: 0.1
+floor_db: -195.39441
+# Recomputed by v15_calibrate on 64 no-arrival pings and the fit medians.
+r2:
+  - {range_m: 0, gain: 0.820955}
+  - {range_m: 0.00435, gain: 1.291976}
+  - {range_m: 0.00725, gain: 0.332847}
+  - {range_m: 0.013, gain: 0.73697}
+  - {range_m: 0.016, gain: 0.983046}
+  - {range_m: 0.022, gain: 0.355836}
+  - {range_m: 0.027, gain: 0.122566}
+  - {range_m: 0.05, gain: 0.10053}
+  - {range_m: 0.12, gain: 0.10053}
+  - {range_m: 0.19, gain: 0.19583}
+  - {range_m: 0.304, gain: 0.396068}
+  - {range_m: 0.42, gain: 0.714421}
+  - {range_m: 0.54, gain: 1.0}
+  - {range_m: 0.75, gain: 1.063121}
+  - {range_m: 0.87, gain: 1.128279}
+  - {range_m: 1.02, gain: 1.150624}
+  - {range_m: 1.2, gain: 1}
+  - {range_m: 30, gain: 1}
+
+# Only the frozen replay path consumes this overlay. Relative IQ pressure
+# before envelope detection. One common vertical strip on transmit/receive.
+tank:
+  rays_per_beam: 2048
+  acquisition:
+    tgc_exponent: 0.89
+    tgc_start_m: 0.39
+    tgc_reference_m: 0.744
+    tgc_end_m: 1.02
+    elevation_height_m: 0.003
+    elevation_steering_rad: 0.012217304763960306
+    delay_step_s: 5.263157894736842e-08
+    delay_rms_ns: 7
+    delay_correlation_m: 0.0024
+    iq_full_scale: 0.326424
+    # Transmit pressure fraction and e-folding time in seconds.
+    resonance_fraction: 0.14
+    resonance_time_s: 5.8e-06
+  # Correlation lengths relative to paint L. Grain length is L / grain_ratio.
+  # Standard deviations of the local correlation lengths in octaves.
+  layer:
+    grain_ratio: 13
+    short_correlation_ratio: 0.34
+    long_correlation_ratio: 0.31
+    short_log2_sd: 1.43
+    long_log2_sd: 0.67
+    unresolved_log2_sd: 1.008761617033
+  # Effective two-way returned power under the perforated cover.
+  cover:
+    return_power: 0.83
+    beta: 0.27
+    rms_m: 0.0003
+    corr_m: 0.05
+  # Effective quartz marks, count per cubic metre. Advect in world z.
+  # The support sphere encloses the entire listening region at every fit ping.
+  suspension:
+    kind: sediment
+    radius_m: 0.000168
+    log_radius_sd: 0.185
+    number_m3: 2070
+    speed_z_mps: -0.032
+    support_m: 2.75
+    center_z_m: -0.675
+    epoch_s: 36.0

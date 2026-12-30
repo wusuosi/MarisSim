@@ -1,0 +1,212 @@
+# Play 2 fit only. 19 MHz steering clock, effective subdivisions [1,16].
+# Calibrated fixture values from the optical and acoustic Play 2 fit.
+# Lengths in m except *_mm, beta in [0,1], catalog IDs index CATALOG.
+# Independent packets have equal sample budgets. Number density per packet in m^-3.
+delay_divisor: 16
+paint_beta: 0.038
+fixture:
+  support_catalog: 3
+  support_rms_m: 3.5e-05
+  support_corr_m: 0.0043
+  support_beta: 0.125
+  assembly: 2
+  stem_d_m: 0.0072
+  base_d_m: 0.012
+  joint_depth_m: 0.101
+  joint_length_m: 0.011
+  joint_d_m: 0.02
+  chamfer_m: 0.0015
+  joint_catalog: 3
+  joint_rms_m: 0.00022
+  joint_corr_m: 0.0035
+  joint_beta: 0.125
+  exhaust_catalog: 3
+  exhaust_rms_m: 2.2e-05
+  exhaust_corr_m: 0.0043
+  exhaust_beta: 0.12
+  exhaust_skin_m: 0
+  panel_structure: 2
+  panel_thickness_m: 0.002
+  attachment: 2
+  attachment_shape: 0.35
+  attachment_catalog: 1
+  attachment_rms_m: 8.0e-05
+  attachment_corr_m: 0.002
+  attachment_beta: 0.15
+  head_width_m: 0.009
+  head_height_m: 0.008
+  band_width_m: 0.0055
+  band_height_m: 0.0012
+  band_start_m: -0.046
+  lower_catalog: 1
+  lower_rms_m: 3.5e-05
+  lower_corr_m: 0.0043
+  lower_beta: 0.125
+  measured_rims: 1
+  rim_smoothing: 2
+  optical_shape: 2
+  end_finish: 1
+  end_rms_m: 0.00015
+  end_corr_m: 0.002
+  end_beta: 0.15
+particles:
+- count: 1
+  kind: sediment
+  radius_m: 7.0e-05
+  log_radius_sd: 0.185
+  number_m3: 10000.0
+  speed_z_mps: -0.032
+  support_m: 2.75
+  center_z_m: -0.675
+  epoch_s: 36.0
+- count: 8
+  kind: sediment
+  radius_m: 6.5e-05
+  log_radius_sd: 0.185
+  number_m3: 10000.0
+  speed_z_mps: -0.008
+  support_m: 2.75
+  center_z_m: -0.675
+  epoch_s: 36.0
+optical:
+  source: Optical silhouette errors seen in views 155,301,490,561. Bounds from the
+    visible ca. 20 px deviations at 1.5-2.5 px/mm. Prior is zero, meaning unchanged
+    CAD. Independent verification uses other optical views from Play 2 fit.
+  train:
+  - 32
+  - 144
+  - 155
+  - 165
+  - 175
+  - 190
+  - 215
+  - 232
+  - 285
+  - 296
+  - 301
+  - 307
+  - 315
+  - 325
+  - 335
+  - 344
+  - 432
+  - 456
+  - 475
+  - 490
+  - 505
+  - 516
+  - 561
+  - 578
+  - 597
+  - 610
+  check:
+  - 26
+  - 35
+  - 149
+  - 162
+  - 181
+  - 202
+  - 222
+  - 290
+  - 304
+  - 312
+  - 320
+  - 331
+  - 340
+  - 440
+  - 466
+  - 483
+  - 498
+  - 512
+  - 565
+  - 584
+  - 600
+  - 616
+  fixed:
+    half_length_mm: 275
+    wing_root_mm: 90
+    half_span_mm: 283.4564
+    root_zone_start_mm: 55
+    fin_start_z_mm: -10
+    fin_top_z_mm: 56.7765
+  parameters:
+    nose_dx:
+    - 0
+    - -12
+    - 12
+    - 5
+    nose_dz:
+    - 0
+    - -12
+    - 12
+    - 5
+    tail_dx:
+    - 0
+    - -22
+    - 16
+    - 11
+    tail_dz:
+    - 0
+    - -12
+    - 12
+    - 5
+    fin_extension:
+    - 0
+    - -10
+    - 10
+    - 4
+    port_dx:
+    - 0
+    - -20
+    - 20
+    - 10
+    port_span:
+    - 0
+    - -18
+    - 18
+    - 8
+    port_dz:
+    - 0
+    - -20
+    - 20
+    - 10
+    starboard_dx:
+    - 0
+    - -20
+    - 20
+    - 10
+    starboard_span:
+    - 0
+    - -18
+    - 18
+    - 8
+    starboard_dz:
+    - 0
+    - -20
+    - 20
+    - 10
+  parameters_mm:
+  - 1.7633520369100608
+  - -2.0409774436644046
+  - -8.61875360575339
+  - 2.603872805666502
+  - 2.660049620672101
+  - 3.849270570301424
+  - 5.8071058598110845
+  - -1.0651772150026118
+  - 8.661740119015114
+  - 8.460048710280384
+  - -2.781926754668034
+  offset_mm:
+  - -9.0567821528187
+  - 1.0496479770972706
+  - -0.7261466056750574
+  heads:
+    left:
+    - 0.013091383954399648
+    - 0.08915108834689374
+    - -0.028319038108209897
+    right:
+    - -0.02150869522617969
+    - -0.09799905482087772
+    - -0.022291032118221237

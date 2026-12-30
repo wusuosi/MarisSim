@@ -1,0 +1,41 @@
+version: 2
+source: "Fit-only effective concrete and painted plastic surfaces. Remaining entries engineering priors. Z and cp seeded from UEAcousticBridge where available. No measured MHz calibration."
+# Z = rho * cp in Pa s/m. cp, cs in m/s. RMS height and correlation length in m.
+# beta in [0,1] is the short-scale fraction of incoherent power at normal
+# incidence. For a layer, its projected share is beta/(beta+(1-beta)*cos(i)). Optional
+# lambert_mu_db [-300,0] caps that budget at 10^(dB/10)*cos(theta)^n.
+# Defaults 0 dB, n=2 (0<n<=64). Losses default to 0 Np/m for both modes.
+# Play 2 fit, 541 frames, HF. Effective isotropic returns conditional on the rig.
+# Initial RMS/beta concrete 0.015/0.60, painted plastic 0.001/0.10.
+# Paint correlation length from fit. Remaining lengths and elastic parameters are priors.
+# Bounds in physics.py. Shell thickness and backing are illustrative.
+# Tuples of Z, cp and cs describe bulk material. Thickness belongs to structures.
+materials:
+  steel:           {model: elastic_halfspace, impedance: 45000000, cp_mps: 5900, cs_mps: 3200, rms_m: 0.002,  corr_m: 0.02, beta: 0.15}
+  concrete:        {model: elastic_halfspace, impedance: 9000000,  cp_mps: 4000, cs_mps: 2300, rms_m: 0.0003,  corr_m: 0.05, beta: 0.09}
+  painted_plastic: {model: elastic_halfspace, impedance: 2500000,  cp_mps: 2300, cs_mps: 1100, rms_m: 0.0006, corr_m: 0.016, beta: 0.1, lambert_power: 1.0}
+  glass:           {model: elastic_halfspace, impedance: 13000000, cp_mps: 5500, cs_mps: 3400, rms_m: 0.0005, corr_m: 0.02, beta: 0.15}
+  wood:            {model: elastic_halfspace, impedance: 2500000,  cp_mps: 3500, cs_mps: 1200, rms_m: 0.020,  corr_m: 0.06, beta: 0.75}
+  aluminum:        {model: elastic_halfspace, impedance: 17000000, cp_mps: 6300, cs_mps: 3100, rms_m: 0.001,  corr_m: 0.02, beta: 0.15}
+  rigid_pvc:       {model: elastic_halfspace, impedance: 3200000,  cp_mps: 2300, cs_mps: 1050, rms_m: 0.001,  corr_m: 0.02, beta: 0.20}
+  acrylic:         {model: elastic_halfspace, impedance: 3200000,  cp_mps: 2700, cs_mps: 1350, rms_m: 0.0005, corr_m: 0.02, beta: 0.15}
+  rubber:          {model: elastic_halfspace, impedance: 1700000,  cp_mps: 1550, cs_mps: 100,  rms_m: 0.005,  corr_m: 0.05, beta: 0.75}
+  soft_mud:        {model: fluid,             impedance: 1900000,  cp_mps: 1520, cs_mps: 0,    rms_m: 0.008,  corr_m: 0.05, beta: 0.95, lambert_mu_db: -10, lambert_power: 2}
+  fine_sand:       {model: fluid,             impedance: 3600000,  cp_mps: 1750, cs_mps: 0,    rms_m: 0.025,  corr_m: 0.06, beta: 0.90}
+  silt:            {model: fluid,             impedance: 2100000,  cp_mps: 1540, cs_mps: 0,    rms_m: 0.010,  corr_m: 0.05, beta: 0.95}
+  coarse_sand:     {model: fluid,             impedance: 3800000,  cp_mps: 1850, cs_mps: 0,    rms_m: 0.030,  corr_m: 0.08, beta: 0.90}
+  gravel:          {model: fluid,             impedance: 4200000,  cp_mps: 2000, cs_mps: 0,    rms_m: 0.040,  corr_m: 0.10, beta: 0.85}
+  rock:            {model: elastic_halfspace, impedance: 14000000, cp_mps: 5000, cs_mps: 2800, rms_m: 0.045,  corr_m: 0.12, beta: 0.80}
+interfaces:
+  water_air:       {model: fluid,             impedance: 400,      cp_mps: 343,  cs_mps: 0,    rms_m: 0.004,  corr_m: 0.08, beta: 0.05}
+structures:
+  painted_plastic_shell:
+    material: painted_plastic
+    model: elastic_layer
+    thickness_m: 0.001  # Assumption pending thickness measurement
+    backing: air
+  steel_plate:
+    material: steel
+    model: elastic_layer
+    thickness_m: 0.002
+    backing: water

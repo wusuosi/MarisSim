@@ -1,0 +1,85 @@
+{
+  "source": "Pre-migration laboratory fixture, revision 714e5e8^, original material assignments by actor label. The painted model and supports use their own assignments.",
+  "slots": {
+    "Lab_Blind": {
+      "material": "M_Room",
+      "count": 8
+    },
+    "Lab_Bottom": {
+      "material": "M_Floor",
+      "count": 1
+    },
+    "Lab_CameraArm": {
+      "material": "M_Galvanized",
+      "count": 8
+    },
+    "Lab_CameraBracket": {
+      "material": "M_Galvanized",
+      "count": 8
+    },
+    "Lab_CameraMountStem": {
+      "material": "M_Galvanized",
+      "count": 8
+    },
+    "Lab_Ceiling": {
+      "material": "M_Room",
+      "count": 1
+    },
+    "Lab_GlassEnd": {
+      "material": "M_Glass",
+      "count": 2
+    },
+    "Lab_GlassSide": {
+      "material": "M_Glass",
+      "count": 2
+    },
+    "Lab_LED_Fixture": {
+      "material": "M_LED_Clean",
+      "count": 3
+    },
+    "Lab_MocapCamera": {
+      "material": "M_Stainless",
+      "count": 8
+    },
+    "Lab_Post": {
+      "material": "M_Galvanized",
+      "count": 10
+    },
+    "Lab_RingEnd": {
+      "material": "M_Galvanized",
+      "count": 6
+    },
+    "Lab_RingLong": {
+      "material": "M_Galvanized",
+      "count": 6
+    },
+    "Lab_RoomEnd": {
+      "material": "M_Room",
+      "count": 2
+    },
+    "Lab_RoomFloor": {
+      "material": "M_ConcreteClean",
+      "count": 1
+    },
+    "Lab_RoomWall": {
+      "material": "M_Room",
+      "count": 2
+    },
+    "Lab_RubberMat": {
+      "material": "M_Rubber",
+      "count": 1
+    },
+    "Lab_Window": {
+      "material": "M_LabWindow",
+      "count": 8
+    },
+    "Lab_WindowFrame": {
+      "material": "M_Dark",
+      "count": 24
+    },
+    "water_surface": {
+      "material": "M_LabWaterSurface",
+      "count": 1
+    }
+  }
+}

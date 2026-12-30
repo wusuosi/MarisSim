@@ -1,0 +1,94 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# MarisSim pre-commit guardrail (Plan A multi-worktree workflow).
+# Apply the same asset and local-file checks across all worktrees.
+
+TOPLEVEL="$(git rev-parse --show-toplevel)"
+python3 "${TOPLEVEL}/scripts/check_repo_hygiene.py" --staged
+IS_LINKED_WORKTREE=0
+if [ -f "${TOPLEVEL}/.git" ]; then
+  IS_LINKED_WORKTREE=1
+fi
+
+MAX_BYTES="${MARIS_MAX_COMMIT_FILE_BYTES:-2097152}" # 2 MiB default
+
+VIOLATIONS=0
+
+fail() {
+  echo "[pre-commit] BLOCKED: $1" >&2
+  VIOLATIONS=$((VIOLATIONS + 1))
+}
+
+# Process substitution needs /dev/fd, which some containers do not provide.
+# Stage the path list in a temp file instead; the checks below are unchanged.
+STAGED_LIST="$(mktemp)"
+trap 'rm -f "${STAGED_LIST}"' EXIT
+git diff --cached --name-only --diff-filter=ACMRT -z > "${STAGED_LIST}"
+
+while IFS= read -r -d '' path; do
+  # 1. Block forced commits into ignored heavy-asset / build directories
+  case "${path}" in
+    AGENTS.md|.agents/*)
+      fail "Local instructions must remain untracked: ${path}"
+      continue
+      ;;
+    unreal/Plugins/MarisEnv_*/Content/Textures/Caustics/*)
+      # Lightweight procedural caustics texture allowed in main checkout
+      ;;
+    environments/*|\
+    unreal/Content/ManifoldComparison/*|\
+    unreal/Plugins/MarisAssets_*/Content/Meshes/*|\
+    unreal/Plugins/MarisAssets_*/Content/Textures/*|\
+    unreal/Plugins/MarisEnv_*/Content/Meshes/*|\
+    unreal/Plugins/MarisEnv_*/Content/Textures/*|\
+    unreal/Binaries/*|\
+    unreal/Intermediate/*|\
+    unreal/Saved/*|\
+    unreal/DerivedDataCache/*|\
+    unreal/Plugins/*/Binaries/*|\
+    unreal/Plugins/*/Intermediate/*|\
+    unreal/Plugins/*/Saved/*|\
+    runtime/target/*|\
+    acoustic_core/build/*|\
+    outputs/*)
+      fail "Protected local/heavy path cannot be committed: ${path} (keep local)"
+      continue
+      ;;
+  esac
+
+  # 1b. Block placing UE assets directly under host unreal/Content/ (/Game/)
+  case "${path}" in
+    unreal/Content/*.uasset|unreal/Content/*.umap)
+      fail "Host unreal/Content/ must stay clean: '${path}'. Move shared assets to unreal/Plugins/MarisAssets_Common/Content/ or scene assets to unreal/Plugins/MarisEnv_<Name>/Content/."
+      continue
+      ;;
+  esac
+
+  # 2. Block Unreal binary asset commits from linked worktrees
+  if [ "${IS_LINKED_WORKTREE}" -eq 1 ]; then
+    case "${path}" in
+      *.uasset|*.umap)
+        fail "Binary UE asset '${path}' cannot be committed from a linked worktree. Edit/commit .uasset/.umap only in the main checkout."
+        continue
+        ;;
+    esac
+  fi
+
+  # 3. Block large files (> 2 MiB) from entering Git history
+  blob_size="$(git cat-file -s ":${path}" 2>/dev/null || echo 0)"
+  if [ "${blob_size}" -gt "${MAX_BYTES}" ]; then
+    size_mb="$(awk -v b="${blob_size}" 'BEGIN { printf "%.2f", b / 1048576 }')"
+    max_mb="$(awk -v b="${MAX_BYTES}" 'BEGIN { printf "%.2f", b / 1048576 }')"
+    fail "File '${path}' is ${size_mb} MiB (limit ${max_mb} MiB). Keep heavy binary assets out of Git."
+  fi
+done < "${STAGED_LIST}"
+
+if [ "${VIOLATIONS}" -gt 0 ]; then
+  echo "" >&2
+  echo "[pre-commit] Commit aborted with ${VIOLATIONS} violation(s)." >&2
+  echo "[pre-commit] Unstage blocked files with: git restore --staged <path>" >&2
+  exit 1
+fi
+
+exit 0

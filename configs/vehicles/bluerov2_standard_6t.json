@@ -1,0 +1,23 @@
+{
+  "name": "BlueROV2_Standard_6T",
+  "reference": "Wu (2018) / von Benzon et al. (2022) BlueROV2 6-DoF baseline",
+  "mass_kg": 11.5,
+  "buoyancy_n": 114.8,
+  "inertia_diag_kgm2": [0.16, 0.16, 0.16],
+  "added_mass_diag": [5.5, 12.7, 14.57, 0.12, 0.12, 0.12],
+  "linear_damping_diag": [4.03, 6.22, 5.18, 0.07, 0.07, 0.07],
+  "quadratic_damping_diag": [18.18, 21.66, 36.99, 1.55, 1.55, 1.55],
+  "cg_body_m": [0.0, 0.0, 0.0],
+  "cb_body_m": [0.0, 0.0, 0.02],
+  "half_height_m": 0.127,
+  "water_surface_z_m": 0.0,
+  "box_half_extents_m": [0.228, 0.169, 0.127],
+  "thrusters": [
+    {"pos_m": [ 0.14,  0.10, 0.0], "dir": [ 0.707107, -0.707107, 0.0], "max_thrust_pos_n": 40.0, "max_thrust_neg_n": 31.0, "time_constant_s": 0.04, "deadzone": 0.02},
+    {"pos_m": [ 0.14, -0.10, 0.0], "dir": [ 0.707107,  0.707107, 0.0], "max_thrust_pos_n": 40.0, "max_thrust_neg_n": 31.0, "time_constant_s": 0.04, "deadzone": 0.02},
+    {"pos_m": [-0.14,  0.10, 0.0], "dir": [ 0.707107,  0.707107, 0.0], "max_thrust_pos_n": 40.0, "max_thrust_neg_n": 31.0, "time_constant_s": 0.04, "deadzone": 0.02},
+    {"pos_m": [-0.14, -0.10, 0.0], "dir": [ 0.707107, -0.707107, 0.0], "max_thrust_pos_n": 40.0, "max_thrust_neg_n": 31.0, "time_constant_s": 0.04, "deadzone": 0.02},
+    {"pos_m": [ 0.0,   0.11, 0.0], "dir": [ 0.0,       0.0,      1.0], "max_thrust_pos_n": 40.0, "max_thrust_neg_n": 31.0, "time_constant_s": 0.04, "deadzone": 0.02},
+    {"pos_m": [ 0.0,  -0.11, 0.0], "dir": [ 0.0,       0.0,      1.0], "max_thrust_pos_n": 40.0, "max_thrust_neg_n": 31.0, "time_constant_s": 0.04, "deadzone": 0.02}
+  ]
+}

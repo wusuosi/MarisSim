@@ -1,0 +1,12 @@
+# Explicit finite-recording upstream sediment reserve; not an infinite steady state.
+# The base fit preset, receiver, velocity, particle radius and epoch remain frozen.
+# Radius scales by cbrt(16), volume by 16, and density per independent packet by 1/16.
+# Equal N and sqrt(V/N)*sqrt(n) retain each grain's amplitude. New realizations
+# differ from the old fast packet; slow packet keys 2..9 remain unchanged.
+base: play2_16x.yaml
+kind: sediment
+fast_subgroups: 16
+support_m: 6.929565774421803
+number_m3: 625.0
+packet_keys: [1, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
+source: Independently reviewed finite Play 2 and Play 5 coverage decomposition, 2026-12-22.

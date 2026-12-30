@@ -1,0 +1,54 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.9",
+  "Category": "Simulation",
+  "Description": "MarisSim: Modular UE 5.9 Opto-Acoustic Underwater Robotics Simulator",
+  "Modules": [
+    {
+      "Name": "MarisSim",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ],
+  "Plugins": [
+    {
+      "Name": "MarisWater",
+      "Enabled": true
+    },
+    {
+      "Name": "UEAcousticBridge",
+      "Enabled": true
+    },
+    {
+      "Name": "MarisSimCore",
+      "Enabled": true
+    },
+    {
+      "Name": "MarisSimFrontend",
+      "Enabled": true
+    },
+    {
+      "Name": "MarisAssets_Common",
+      "Enabled": true
+    },
+    {
+      "Name": "MarisEnv_IndustrialTestPool",
+      "Enabled": true
+    },
+    {
+      "Name": "MarisEnv_Tu160Sim2Real",
+      "Enabled": true
+    },
+    {
+      "Name": "PythonScriptPlugin",
+      "Enabled": true
+    },
+    {
+      "Name": "EditorScriptingUtilities",
+      "Enabled": true
+    }
+  ],
+  "TargetPlatforms": [
+    "Linux"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0",
+	"FriendlyName": "UEAcousticBridge",
+	"Description": "Decoupled CUDA/OptiX FLS Acoustic Engine bridge plugin (pure-C ABI isolated for smooth UE upgrades)",
+	"Category": "Sensors",
+	"CreatedBy": "AcousticFLS",
+	"CanContainContent": true,
+	"IsBetaVersion": false,
+	"IsExperimentalVersion": false,
+	"Installed": false,
+	"Modules": [
+		{
+			"Name": "UEAcousticBridge",
+			"Type": "Runtime",
+			"LoadingPhase": "Default",
+			"PlatformAllowList": [
+				"Linux"
+			]
+		}
+	]
+}

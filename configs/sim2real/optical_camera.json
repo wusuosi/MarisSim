@@ -1,0 +1,45 @@
+{
+  "domain": "camera_refracted cropped to the 512x272 LC-GMVR domain",
+  "coefficient_order": [
+    "fx",
+    "fy",
+    "cx",
+    "cy",
+    "k1",
+    "k2",
+    "p1",
+    "p2"
+  ],
+  "lens": [
+    413.78806457225915,
+    415.33049976665654,
+    246.6204141327345,
+    136.5321322171953,
+    0.05085024460577057,
+    0.002800902642828275,
+    -0.0025278800056290143,
+    -0.009028000012173498
+  ],
+  "working_wh": [
+    960,
+    540
+  ],
+  "crop_xyxy": [
+    191,
+    110,
+    767,
+    429
+  ],
+  "resize_wh": [
+    512,
+    284
+  ],
+  "network_crop_y": 6,
+  "network_wh": [
+    512,
+    272
+  ],
+  "pose": "T_body_from_camera, right down forward optical axes, centred 55 cm mesh, metres",
+  "ue_fixed_ev100": 4.5,
+  "ue_projection": "Native off-axis pinhole, same focal lengths and principal point. The extra Brown coefficients are for projecting into real images only."
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "level_id": "tu160_sim2real_pool",
+  "plugin_name": "MarisEnv_Tu160Sim2Real",
+  "sort_order": 30,
+  "display_name": "Tu-160 Sim2Real Lab Pool",
+  "subtitle": "6m x 3m Laboratory Tank & Tu-160 Scale Model",
+  "description": "6m x 3m x 1.5m laboratory test tank with Tu-160 55cm scale target for opto-acoustic Sim-to-Real calibration and alignment.",
+  "ue_map_path": "/MarisEnv_Tu160Sim2Real/Maps/L_Tu160Sim2RealPool",
+  "feature_badges": [
+    "SIM2REAL",
+    "LAB TANK 6x3"
+  ],
+  "depth_range_m": [0.0, 1.5],
+  "default_water_clarity": "PoolClear",
+  "supported_vehicles": [
+    "vehicles/bluerov2_heavy_8t.json",
+    "vehicles/bluerov2_standard_6t.json"
+  ],
+  "default_spawn": {
+    "agent_id": "rov0",
+    "vehicle_config": "vehicles/bluerov2_heavy_8t.json",
+    "pose": [-1.8, 0.0, -0.6, 0.0, 0.0, 0.0],
+    "stereo_baseline_m": 0.12,
+    "cam_width": 512,
+    "cam_height": 512,
+    "cam_fov_deg": 90.0
+  }
+}

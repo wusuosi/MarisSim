@@ -1,0 +1,47 @@
+version: 2
+source: "M1200d mode presets and Synthetic arrays. Nominal pitch at 1500 m/s. Aperture spans first to last element."
+device: m1200d
+backend: ELEMENT_HQ
+modes:
+  lf:
+    center_freq_hz: 1200000
+    num_elements: 256
+    element_pitch_m: 0.000625
+    aperture_m: 0.159375
+    tx_pattern: sinc
+    rx_pattern: kaiser_das
+    kaiser_beta: 2.1
+    # LF aperture RMS in radians [0, pi], retained engineering prior.
+    phase_aberration_rad: 0.18
+    fractional_bandwidth: 0.18
+    num_subbands: 5
+    azimuth_fov_deg: 130
+    elevation_fov_deg: 20
+    beam_width_deg: 0.6
+    pulse_length_m: 0.0045
+    range_min_m: 0.1
+    range_max_m: 40
+    num_range_bins: 512
+    num_beams: 512
+  hf:
+    center_freq_hz: 2100000
+    num_elements: 160
+    # Nominal half wavelength at 1500 m/s. Actual array geometry is unknown.
+    element_pitch_m: 0.00035714285714285714
+    aperture_m: 0.05678571428571429
+    tx_pattern: sinc
+    rx_pattern: kaiser_das
+    # HF equivalent receive taper [0,20], initial 2.1, Play 2 fit only.
+    kaiser_beta: 1.45
+    # Aperture RMS of residual curvature at centre frequency in radians, HF fit only.
+    phase_aberration_rad: 0.09
+    fractional_bandwidth: 0.30
+    num_subbands: 5
+    azimuth_fov_deg: 60
+    elevation_fov_deg: 12
+    beam_width_deg: 0.4
+    pulse_length_m: 0.00225
+    range_min_m: 0.1
+    range_max_m: 10
+    num_range_bins: 512
+    num_beams: 512

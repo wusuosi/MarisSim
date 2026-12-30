@@ -1,0 +1,58 @@
+{
+  "status": "effective play2 estimate, not an independently measured mount",
+  "T_sonar_optical_from_camera": [
+    [
+      0.9997101235910527,
+      0.01795249007890792,
+      -0.016042970096865672,
+      -0.027961021293443942
+    ],
+    [
+      -0.02042652919942192,
+      0.9851531679000752,
+      -0.170458184553607,
+      -0.10652021170600262
+    ],
+    [
+      0.012744633946386108,
+      0.17073647494432198,
+      0.9852343023003004,
+      -0.07959084253811625
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "clock_delta_s": 0.0,
+  "grid": {
+    "range_bins": 352,
+    "azimuth_bins": 256,
+    "range_min_m": 0.0,
+    "range_max_m": 1.02,
+    "azimuth_fov_deg": 58.6,
+    "elevation_fov_deg": 20.0
+  },
+  "fit_recording": "play2",
+  "optical_axes": "right down forward, translation in metres",
+  "time_base": "paired sonar_utc_unix_ns with the recording offset already applied",
+  "grid_status": "256 decoded beams, estimated uniform angular grid and range, no hardware bearing table",
+  "fit_ids": "play2 excluding 105-139,245-279,385-419,525-559,665-699",
+  "fit_elements": 256,
+  "fit_rays": 512,
+  "refit": {
+    "batch": 50,
+    "iterations": 32,
+    "seed": 913,
+    "elevation_candidates_deg": [
+      18,
+      20
+    ],
+    "objective_by_elevation": {
+      "18": 0.49011681586057687,
+      "20": 0.4912627993091687
+    }
+  }
+}

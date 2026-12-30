@@ -1,0 +1,46 @@
+version: 2
+source: "Equivalent pressure receiver. HF Play 2 fit only, LF unmeasured engineering prior. Bounds enforced by physics.py and ABI v2."
+# R1 per-element per-band RMS pressure re source [0,1], probability [0,1],
+# exponential negative detector scale [0,120] dB. Zero RMS disables both.
+# FIR is the unit-energy adjacent gate weight [0,1] before DAS. Zero disables.
+# R2 linear pressure ratios [0,1e6] at metres [0,12000]. Unity beyond tank.
+# R3 attack/release [1e-9,3600] s, gain cap [-120,120] and margin [0,120] dB.
+# R3 automatic target has a fixed numerical floor of -120 dB (ABI cap minimum).
+# Rapp knee [0,1] relative pressure (0 bypass). Display dB re source [-500,500],
+# normalized log amplitude raised to gamma [.001,100]. Knee is a prior.
+devices:
+  m1200d:
+    lf:
+      r1: {self_noise_level: 0, noise_fir_tap: 0, noise_rms: 0.00012, negative_tail_probability: 0.02, tail_scale_db: 6, lna_knee: 0}
+      r2: [{range_m: 0, gain: 1}, {range_m: 40, gain: 1}]
+      # LF engineering prior pending real capture calibration. Allow about 2x
+      # weak-signal pressure (+6 dB). Set 0 dB for the no-boost control.
+      r3: {attack_s: 0.04, release_s: 0.12, max_gain_db: 6, headroom_db: 3}
+      display: {floor_db: -124, ceiling_db: -42, gamma: 2}
+    hf:
+      # HF Play 2 fit only. self_noise_level is platform RMS relative to
+      # R1 electronics before the LNA. Zero disables platform pickup.
+      # Finite-slope L4 control, Rapp overload and 0.54 m gain reference.
+      # Effective pressure units. No tank data past 1.02 m.
+      r1: {self_noise_level: 0.95, noise_fir_tap: 0.36, noise_rms: 0.00188, negative_tail_probability: 0.016, tail_scale_db: 93, lna_knee: 0.1}
+      r2:
+        - {range_m: 0, gain: 1.056201}
+        - {range_m: 0.00435, gain: 1.286367}
+        - {range_m: 0.00725, gain: 0.401042}
+        - {range_m: 0.013, gain: 0.785859}
+        - {range_m: 0.016, gain: 1.043817}
+        - {range_m: 0.022, gain: 0.40302}
+        - {range_m: 0.027, gain: 0.152}
+        - {range_m: 0.05, gain: 0.118729}
+        - {range_m: 0.12, gain: 0.116261}
+        - {range_m: 0.19, gain: 0.213086}
+        - {range_m: 0.304, gain: 0.422876}
+        - {range_m: 0.42, gain: 0.72745}
+        - {range_m: 0.54, gain: 1.0}
+        - {range_m: 0.75, gain: 1.043348}
+        - {range_m: 0.87, gain: 1.104643}
+        - {range_m: 1.02, gain: 1.132431}
+        - {range_m: 1.2, gain: 1}
+        - {range_m: 30, gain: 1}
+      r3: {attack_s: 0.022, release_s: 0.12, max_gain_db: 0.55, headroom_db: 5.4}
+      display: {floor_db: -184.74823, ceiling_db: -46, gamma: 7}

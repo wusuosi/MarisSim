@@ -1,0 +1,96 @@
+{
+  "status": "effective play2 estimate, not an independently measured mount",
+  "T_sonar_optical_from_camera": [
+    [
+      0.999787929801992,
+      0.012718663190887011,
+      -0.016196636344746728,
+      -0.028400647594629347
+    ],
+    [
+      -0.015060791194773089,
+      0.9879797876337519,
+      -0.1538476902516053,
+      -0.11278900766987565
+    ],
+    [
+      0.014045212381257902,
+      0.15405899789951646,
+      0.9879618196951552,
+      -0.07685834806803075
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "clock_delta_s": 0.0,
+  "grid": {
+    "range_bins": 352,
+    "azimuth_bins": 256,
+    "range_min_m": 0.0,
+    "range_max_m": 1.02,
+    "azimuth_fov_deg": 58.6,
+    "elevation_fov_deg": 20.0
+  },
+  "fit_recording": "play2",
+  "optical_axes": "right down forward, translation in metres",
+  "time_base": "paired sonar_utc_unix_ns with the recording offset already applied",
+  "grid_status": "256 decoded beams, estimated uniform angular grid and range, no hardware bearing table",
+  "fit_ids": "play2 excluding 105-139,245-279,385-419,525-559,665-699",
+  "fit_elements": 256,
+  "fit_rays": 512,
+  "refit": {
+    "batch": 50,
+    "iterations": 32,
+    "seed": 913,
+    "elevation_candidates_deg": [
+      18,
+      20
+    ],
+    "objective_by_elevation": {
+      "18": 0.49011681586057687,
+      "20": 0.4912627993091687
+    }
+  },
+  "response_fit": {
+    "batch": 51,
+    "iterations": 36,
+    "seed": 342,
+    "initial_file": "play_rig_initial.json",
+    "sensor": "e36s100f2100n512"
+  },
+  "response": {
+    "status": "Effective response selected on play2. Hardware settings are unverified.",
+    "center_freq_hz": 2100000,
+    "beam_width_deg": 0.4,
+    "sinc_parameter_deg": 36.0,
+    "advanced_physics": {
+      "kaiser_beta": -1.0,
+      "wideband_sigma_m": 0.0045,
+      "elem_gain_mismatch_std": 0.015,
+      "elem_phase_mismatch_rad": 0.035,
+      "phase_aberration_rad": 0.18,
+      "anisotropic_scatter_strength": 0.35,
+      "anisotropic_corr_scale_m": 0.0006,
+      "specular_glint_softcap": 1.0,
+      "range_sidelobe_level": 0.06,
+      "pulse_length_m": 0.0045,
+      "fractional_bandwidth": 0.18,
+      "num_subbands": 5,
+      "elem_crosstalk_coeff": 0.0,
+      "range_ring_decay_m": 0.0,
+      "range_ring_strength": 0.0,
+      "elevation_sidelobe_strength": 1.0,
+      "ringdown_strength": 0.0,
+      "boresight_seam_gain": 0.0,
+      "boresight_seam_width_deg": 0.55,
+      "gain_assist_window_m": 0.05,
+      "gain_assist_strength": 0.0,
+      "ambient_noise_pressure": 0.00012,
+      "noise_fir_tap": 0.0
+    }
+  }
+}

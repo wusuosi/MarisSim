@@ -1,0 +1,81 @@
+# Approved 16x development reference, 2026-12-23. Play 2 fit only.
+# Inherits play2_16x.yaml and play2_16x_extended.yaml. Equivalent fitted
+# parameters, not measured material properties. No recording pixels at runtime.
+# Original calibration: v15-16x-wing-optical-20261223/granular/locked.yaml,
+# plus panel_structure and face_limit from v15-16x-wing-loss-20261223.
+# Limits, units and priors from scope, additional, assemblies, grazing, ties
+# and the preceding wing search. No extra panel damping or vertex smoothing.
+name: granular
+domain: extended
+split: fit
+parameters:
+  optical_shape: {value: 1, prior: 0, limits: [0, 1], units: fraction, meaning: fraction of camera-only shape refinement}
+  kaiser_beta: {value: 0.9936284358753561, prior: 1.625, limits: [0, 4], units: dimensionless, meaning: beamformer window parameter}
+  max_gain_db: {value: 0.8091553721624543, prior: 0, limits: [-6, 20], units: dB, meaning: AGC maximum gain}
+  gamma: {value: 7.152884569296148, prior: 7, limits: [1.5, 12], units: dimensionless, meaning: global detector mapping exponent}
+  headroom_db: {value: 5.671196412540892, prior: 5.63, limits: [0, 25], units: dB, meaning: AGC side chain headroom}
+  elevation_height_m: {value: 0.00287, prior: 0.003, limits: [0.0016, 0.005], units: m, meaning: effective common aperture height in elevation}
+  elevation_steering_rad: {value: 0.024, prior: 0.012217304763960306, limits: [-0.035, 0.06], units: rad, meaning: effective receive and transmit vertical zero}
+  exhaust_rms_m: {value: 9.5e-05, prior: 2.2e-05, limits: [8.0e-06, 0.0004], units: m, meaning: exhaust sidewall finish}
+  lower_rms_m: {value: 0.00013, prior: 3.5e-05, limits: [8.0e-06, 0.0004], units: m, meaning: surface finish of the lower post}
+  lower_corr_m: {value: 0.00185, prior: 0.0043, limits: [0.0006, 0.018], units: m, meaning: lower post correlation length}
+  support_rms_m: {value: 8.5e-05, prior: 3.5e-05, limits: [8.0e-06, 0.0004], units: m, meaning: finish of the upper stem}
+  joint_rms_m: {value: 8.5e-05, prior: 0.00022, limits: [1.0e-05, 0.0004], units: m, meaning: surface finish of the metal sleeves}
+  iq_full_scale: {value: 0.5065870269568359, prior: 0.326424, limits: [0.012, 1.5], units: pressure, meaning: native ADC full scale}
+  phase_aberration_rad: {value: 0.16011823252627572, prior: 0.154, limits: [0, 0.55], units: rad, meaning: residual phase aberration across aperture}
+  noise_rms: {value: 0.0012451918742109505, prior: 0.001407, limits: [0.00025, 0.0022], units: relative_pressure, meaning: electronic IQ noise before LNA}
+  tie_path: {value: 2, prior: 0, limits: [0, 2], units: enum, meaning: 0 original 1 visible rear 2 rear and right forward span}
+  attachment_rms_m: {value: 0.00014793303734663793, prior: 8.0e-05, limits: [1.5e-05, 0.0002], units: m, meaning: rms height of original strap material}
+  grazing_n: {value: 0.24999624933785577, prior: 1.2, limits: [0.12, 2.0], units: dimensionless, meaning: exponent of diffuse power ceiling on both broad faces of both wings}
+  cap_db: {value: -0.27945029419841294, prior: 0.0, limits: [-6.5, 0.0], units: dB, meaning: maximum diffuse power fraction at normal incidence in dB}
+  panel_rms: {value: 0.0002614620454480725, prior: 0.0002069800860129338, limits: [8.0e-05, 0.00055], units: m, meaning: wing roughness}
+  panel_corr: {value: 0.019648301026593346, prior: 0.016035524644950644, limits: [0.003, 0.023], units: m, meaning: wing correlation length}
+  panel_beta: {value: 0.3366329460202555, prior: 0.3661949747913943, limits: [0.01, 0.85], units: fraction, meaning: wing Lambert share}
+  panel_thickness: {value: 0.0021821284337103586, prior: 0.0021326752945096277, limits: [0.0008, 0.0035], units: m, meaning: aircraft skin thickness}
+  attack_s: {value: 0.03989450227025236, prior: 0.022, limits: [0.004, 0.22], units: s, meaning: automatic gain attack constant}
+  release_s: {value: 0.08686736461047445, prior: 0.12, limits: [0.015, 0.7], units: s, meaning: automatic gain release constant}
+  unresolved_log2_sd: {value: 0.71, prior: 1.008761617033, limits: [0, 2.5], units: octaves, meaning: unresolved mixture spread}
+  end_rms_m: {value: 6.5e-05, prior: 0.00015, limits: [1.0e-05, 0.0004], units: m, meaning: exhaust terminal finish}
+  panel_structure: {value: 3, prior: 2, limits: [1, 3], units: preset, meaning: water plate 1 or halfspace 2 or air plate 3}
+  face_limit: {value: 15, prior: 90, limits: [15, 90], units: degrees, meaning: panel face tilt from CAD plane for plate model}
+
+# Fixed optical residuals in body coordinates from optics/deform.yaml.
+# Order matches the six basis entries. Side is the sign of body Y.
+wing:
+  wing_root_mm: 90
+  effective_tip_mm: 290
+  pivot_x_mm: -25
+  pivot_y_mm: 100
+  sweep: 0.20
+  basis:
+    tip_x: {units: mm, prior: 0, limits: [-4, 4], meaning: additional sweep at tip}
+    span: {units: mm, prior: 0, limits: [-4, 4], meaning: additional half span}
+    tip_z: {units: mm, prior: 0, limits: [-4, 4], meaning: tip-height residual}
+    bend_z: {units: mm, prior: 0, limits: [-3, 3], meaning: parabolic panel deflection at midspan}
+    twist: {units: degrees, prior: 0, limits: [-5, 5], meaning: linear washout rotation at tip}
+    chord: {units: percent, prior: 0, limits: [-6, 6], meaning: relative chord correction away from root}
+  correction:
+    -1: [-0.20955895583479534, -1.144600213590271, 0.0, 0.0, 0.4489230746719029, 1.0150262992806336]
+    1: [0.0, -0.908868434055227, 0.9895850438337549, -1.0332015962859333, -1.255337931875459, 0.0]
+
+# Measured paths from optics/anchors.yaml and ties.yaml, Play 2 fit.
+# Width, height, starts and anchor planes come from play2_16x.yaml.
+straps:
+  origin_z_mm: 56.77651
+  rear_start_z_mm: 21.4
+  rear_mm:
+    left: [[-59.92620186097183, 84.51960232920052, -37.60730384980881], [-90.50968556048633, 65.02783755719216, -59.0]]
+    right: [[-58.57150911401608, -86.28852069462432, -38.22341376988092], [-90.50968556048633, -65.02783755719216, -59.0]]
+  front_right_xz_mm: [[-21.50869522618, -33.37651], [-7.0, -32.82], [2.8, -33.45], [6.5, -34.6], [8.0, -36.4]]
+
+# SHA-256 of all 541 rows in ascending raw ID order. Each row contributes
+# the eight raw SHA-256 digests in replay.CHANNELS order. Display is raw uint8.
+reference:
+  run: v15-16x-wing-optical-20261223
+  frames: 541
+  reset_ids: [0, 140, 280, 420, 560, 700]
+  seed: 42
+  lock_sha256: 3e46060281be0308a94e70b0abadfe4d710e8ac427b38d098a049021252f24fc
+  capture_sha256: 4c0a0981db251314d6f9791322fc2feeb4b6cb6626d9b0bbc91996bad1290ebe
+  display_sha256: c85e8c5e8eee1684adb744e3bffeb58004d74255e1fbdca2ac59641c2b36db36
+  channels_sha256: 626a60333a457c111af770cf336ce7bcfd12ba28efa4de8edf3cb194da7a44db

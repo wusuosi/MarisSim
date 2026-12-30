@@ -1,0 +1,23 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0.0",
+	"FriendlyName": "MarisEnv Industrial Test Pool",
+	"Description": "Standalone UE 5.9 Opto-Acoustic Environment Plugin for IndustrialTestPool (Manifold, Sonar Calibration Target, Pool Shell)",
+	"Category": "MarisSim Environments",
+	"CreatedBy": "MarisSim",
+	"CanContainContent": true,
+	"IsBetaVersion": false,
+	"IsExperimentalVersion": false,
+	"Installed": false,
+	"Plugins": [
+		{
+			"Name": "UEAcousticBridge",
+			"Enabled": true
+		},
+		{
+			"Name": "MarisSimCore",
+			"Enabled": true
+		}
+	]
+}

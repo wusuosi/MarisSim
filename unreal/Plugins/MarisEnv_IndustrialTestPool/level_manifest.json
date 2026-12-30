@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0.0",
+  "level_id": "industrial_test_pool",
+  "plugin_name": "MarisEnv_IndustrialTestPool",
+  "sort_order": 20,
+  "display_name": "Industrial Test Pool",
+  "subtitle": "Subsea Manifold, Valves & Inspection Basin",
+  "description": "24m x 16m Nordic marine engineering test basin with dual-branch steel subsea manifold, 3-material stepped sonar calibration rack, rubber fenders, observation window, bubble plume, and skylight caustics.",
+  "ue_map_path": "/MarisEnv_IndustrialTestPool/Maps/L_IndustrialTestPool",
+  "thumbnail_image": "Resources/UI/thumb_16x9.png",
+  "hero_backdrop_image": "Resources/UI/thumb_16x9.png",
+  "feature_badges": [
+    "VERIFIED / LF & HF",
+    "MULTI-MATERIAL",
+    "CAUSTICS"
+  ],
+  "depth_range_m": [0.0, 6.5],
+  "default_water_clarity": "PoolClear",
+  "supported_vehicles": [
+    "vehicles/bluerov2_heavy_8t.json",
+    "vehicles/bluerov2_standard_6t.json"
+  ],
+  "default_spawn": {
+    "agent_id": "rov0",
+    "vehicle_config": "vehicles/bluerov2_heavy_8t.json",
+    "pose": [-9.0, 0.0, -4.9, 0.0, 0.0, 0.0],
+    "stereo_baseline_m": 0.12,
+    "cam_width": 512,
+    "cam_height": 512,
+    "cam_fov_deg": 90.0
+  }
+}

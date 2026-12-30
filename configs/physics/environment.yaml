@@ -1,0 +1,31 @@
+version: 2
+source: "Shallow water column. Clear by default. Packet loadings are uncalibrated synthetic stress priors, not measured conversions from visibility."
+temperature_c: 15
+salinity_psu: 35
+depth_m: 5
+pressure_pa: 151600
+sea_state: 0
+ssp:
+  - {depth_m: 0, speed_mps: 1500}
+  - {depth_m: 5, speed_mps: 1500}
+# Loading at unit source strength. Max dilute volume fraction per packet = 0.001.
+# Grain density 2650 kg/m^3. Share is fraction of solid/gas volume, not number.
+# Stress mixtures bracket both adiabatic resonances and both visual endpoints.
+# width_m is an integration weight, never the gap between the two modes.
+sediment:
+  concentration_mg_l: 0
+  packet_mg_l: 100
+  spectrum:
+    - {radius_m: 0.000010, width_m: 0.000005, density_m4: 0, volume_share: 0.25}
+    - {radius_m: 0.000100, width_m: 0.000050, density_m4: 0, volume_share: 0.75}
+bubbles:
+  gas_fraction: 0
+  packet_fraction: 0.000001
+  spectrum:
+    - {radius_m: 0.00000195, width_m: 0.0000002, density_m4: 0, volume_share: 0.005}
+    - {radius_m: 0.00000317, width_m: 0.0000003, density_m4: 0, volume_share: 0.015}
+    - {radius_m: 0.0007, width_m: 0.0002, density_m4: 0, volume_share: 0.49}
+    - {radius_m: 0.0117, width_m: 0.002, density_m4: 0, volume_share: 0.49}
+optical:
+  extinction_per_m: 0.15
+  backscatter_per_m: 0.02

@@ -1,0 +1,27 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0.0",
+	"FriendlyName": "MarisEnv Tu160 Sim2Real",
+	"Description": "Standalone UE 5.9 Opto-Acoustic Environment Plugin for Tu-160 6x3m Lab Pool Sim-to-Real Experiments",
+	"Category": "MarisSim Environments",
+	"CreatedBy": "MarisSim",
+	"CanContainContent": true,
+	"IsBetaVersion": false,
+	"IsExperimentalVersion": false,
+	"Installed": false,
+	"Plugins": [
+		{
+			"Name": "UEAcousticBridge",
+			"Enabled": true
+		},
+		{
+			"Name": "MarisSimCore",
+			"Enabled": true
+		},
+		{
+			"Name": "MarisAssets_Common",
+			"Enabled": true
+		}
+	]
+}

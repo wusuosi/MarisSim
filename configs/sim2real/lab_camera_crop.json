@@ -1,0 +1,47 @@
+{
+  "source": "Play 2 fit only. Fixed camera crop for evaluation, not used by the renderer. SIFT correspondences between camera_refracted calibrated crop and camera quarter-resolution JPEG. Robust cubic regression.",
+  "domain": "x=(u-256)/256, y=(v-136)/256 in the 512x272 optical domain. Output is in raw 676x380 pixel centres.",
+  "basis": "1 x y xx xy yy xxx xxy xyy yyy",
+  "raw_uv": [
+    [
+      337.4060709,
+      189.77266052
+    ],
+    [
+      269.13077193,
+      -0.08685788
+    ],
+    [
+      0.0197267,
+      269.58208117
+    ],
+    [
+      0.32784321,
+      0.10522923
+    ],
+    [
+      0.14475929,
+      0.2289748
+    ],
+    [
+      0.28067958,
+      0.34681552
+    ],
+    [
+      40.98642402,
+      0.07388277
+    ],
+    [
+      -0.20388314,
+      40.45940953
+    ],
+    [
+      39.72947234,
+      0.76928757
+    ],
+    [
+      0.06001437,
+      34.0224485
+    ]
+  ]
+}
