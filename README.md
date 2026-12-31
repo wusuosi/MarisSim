@@ -4,7 +4,7 @@
 <h3>A Physics-Based Simulator for Coherent Forward-Looking Sonar Imaging</h3>
 
 <p>
-  <a href="https://arxiv.org/abs/XXXX.XXXXX"><img src="https://img.shields.io/badge/arXiv-Preprint%20(Coming%20Soon)-b31b1b?style=for-the-badge&logo=arxiv&logoColor=white" alt="arXiv Preprint"></a>
+  <a href="https://arxiv.org/abs/2612.48631"><img src="https://img.shields.io/badge/arXiv-2612.48631-b31b1b?style=for-the-badge&logo=arxiv&logoColor=white" alt="arXiv 2612.48631"></a>
   <a href="#-citation"><img src="https://img.shields.io/badge/BibTeX-Cite-d97706?style=for-the-badge&logo=latex&logoColor=white" alt="BibTeX"></a>
   <a href="https://github.com/wusuosi/ocean-acoustic-fls"><img src="https://img.shields.io/badge/Acoustic%20Kernel-ocean--acoustic--fls-b45309?style=for-the-badge&logo=nvidia&logoColor=white" alt="Acoustic Kernel"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-059669?style=for-the-badge" alt="MIT License"></a>
@@ -37,7 +37,7 @@
 ---
 
 > ### 🔥 News
-> - **[2026.12]** Our paper ***MarisSim: A Physics-Based Simulator for Coherent Forward-Looking Sonar Imaging*** is prepared for **arXiv** submission (`XXXX.XXXXX` will be updated upon posting).
+> - **[2026.12]** Our paper ***MarisSim: A Physics-Based Simulator for Coherent Forward-Looking Sonar Imaging*** is now available on **arXiv** ([`arXiv:2612.48631`](https://arxiv.org/abs/2612.48631))!
 > - **[2026.12]** Full simulator code and the standalone CUDA/OptiX acoustic kernel ([`wusuosi/ocean-acoustic-fls`](https://github.com/wusuosi/ocean-acoustic-fls)) are open-sourced under the MIT License.
 
 ---
@@ -141,7 +141,7 @@ ACOUSTIC_CUDA_ARCH=86 BUILD_ACOUSTIC_CORE=1 ./scripts/build_all.sh
 ## 📄 Paper & Citation
 
 - **Paper Title**: *MarisSim: A Physics-Based Simulator for Coherent Forward-Looking Sonar Imaging*
-- **Preprint (arXiv)**: [`https://arxiv.org/abs/XXXX.XXXXX`](https://arxiv.org/abs/XXXX.XXXXX) *(placeholder — to be updated once arXiv assigns an ID)*
+- **Preprint (arXiv)**: [`arXiv:2612.48631`](https://arxiv.org/abs/2612.48631) ([PDF](https://arxiv.org/pdf/2612.48631))
 - **Acoustic Kernel**: [`https://github.com/wusuosi/ocean-acoustic-fls`](https://github.com/wusuosi/ocean-acoustic-fls)
 
 If you find MarisSim or `ocean-acoustic-fls` useful in your research, please consider citing:
@@ -151,7 +151,7 @@ If you find MarisSim or `ocean-acoustic-fls` useful in your research, please con
   title         = {MarisSim: A Physics-Based Simulator for Coherent Forward-Looking Sonar Imaging},
   author        = {Meng Xiao and Wenjie Lu and Yapeng Zhou and Mingkai Huang and Wenxiao Ke and Binyu Nie and Xiaohong Chen},
   year          = {2026},
-  eprint        = {XXXX.XXXXX},
+  eprint        = {2612.48631},
   archivePrefix = {arXiv},
   primaryClass  = {cs.RO},
   url           = {https://github.com/wusuosi/MarisSim}
